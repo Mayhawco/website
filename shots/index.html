@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shots — a Mayhaw app</title>
+<meta name="description" content="Shots is a hands-free golf practice app for iPhone. It films every real swing in slow motion, keeps your rating and spoken notes beside it, and stores everything on your phone. Here is exactly what it records and where it goes.">
+<meta name="theme-color" content="#101B17">
+<link rel="canonical" href="https://mayhawco.com/shots/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mayhaw">
+<meta property="og:url" content="https://mayhawco.com/shots/">
+<meta property="og:title" content="Shots — a Mayhaw app">
+<meta property="og:description" content="Hit balls. Shots saves every real swing, with how it felt and what you meant, on your phone.">
+<meta property="og:image" content="https://mayhawco.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+:root{--accent:#FF7A1A}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60vw 42vh at 84% 10%, rgba(255,122,26,.09), transparent 70%),
+             radial-gradient(56vw 40vh at 10% 80%, rgba(74,107,78,.06), transparent 72%)}
+.head{display:flex;align-items:center;gap:clamp(16px,3vw,24px);margin:0 0 6px}
+.head .app-icon{width:clamp(64px,12vw,88px);height:clamp(64px,12vw,88px);border-radius:21px}
+.head h1{font-size:clamp(3rem,10vw,5.2rem);line-height:.98}
+.flow{counter-reset:step}
+.flow .card{position:relative}
+.cue{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink);background:rgba(255,122,26,.1);
+  border:1px solid rgba(255,122,26,.3);border-radius:6px;padding:2px 8px;margin:2px 0}
+
+/* pipeline diagram */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--hair)}
+.pipe > div{background:var(--raise);padding:22px 22px 24px;position:relative;margin:0 0 0 1px}
+.pipe > div:first-child{margin-left:0}
+.pipe .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.pipe h3{font-size:1.15rem;margin:0 0 8px}
+.pipe ul{margin:0;padding:0;list-style:none}
+.pipe li{font-size:14px;color:var(--muted);padding:3px 0}
+.pipe .edge{background:var(--raise-2)}
+@media (max-width:860px){.pipe{grid-template-columns:1fr 1fr}.pipe > div{margin:0 0 1px 1px}.pipe > div:nth-child(odd){margin-left:0}}
+@media (max-width:520px){.pipe{grid-template-columns:1fr}.pipe > div{margin:0 0 1px 0}}
+
+/* record example */
+.files{font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--muted);background:#0C1512;border:1px solid var(--hair);
+  border-radius:14px;padding:22px 24px;overflow-x:auto;white-space:pre;margin:0}
+.files b{color:var(--ink);font-weight:400}
+.files i{font-style:normal;color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.never{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px;margin-top:8px}
+.never div{border:1px solid var(--hair);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--muted);background:var(--raise)}
+.never b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mayhaw home"><img src="/assets/wordmark.svg" width="112" height="31" alt="Mayhaw"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/#about">About</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap narrow">
+      <p class="eyebrow accent r" style="--d:.05s">Golf · iPhone · In development</p>
+      <div class="head r" style="--d:.15s">
+        <img class="app-icon" src="/shots-icon.png" width="88" height="88" alt="Shots app icon">
+        <h1>Shots</h1>
+      </div>
+      <p class="lede r" style="--d:.3s;font-size:clamp(1.25rem,2.4vw,1.6rem)"><b>Hit balls. Shots keeps every real swing</b> —
+      what you meant to do, how it felt, and what the club actually did — side by side, without you ever touching
+      the phone.</p>
+      <p class="muted r" style="--d:.42s;margin-top:18px;max-width:38rem">Most golfers practise by feel and forget it
+      by the next bucket. Shots is a practice log that fills itself in. Stand your iPhone up facing you, hit, and it
+      films each swing in slow motion, hears the strike, and says <span class="cue">“Got it.”</span> Give a thumbs-up
+      or thumbs-down; raise a hand and say what you were working on. Over time your feels and your numbers come
+      together into a picture of <em>your</em> swing.</p>
+      <div class="btns r" style="--d:.55s">
+        <a class="btn primary" href="#data">How Shots collects data</a>
+        <a class="btn ghost" href="/shots/privacy/">Privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow accent">How a practice session works</p>
+        <h2 class="h2">You never touch the phone between the first ball and the last.</h2>
+      </div>
+      <div class="grid three flow">
+        <div class="card">
+          <span class="num">01 · Set up</span>
+          <h3 class="h3">Prop it up, face-on</h3>
+          <p class="muted small">Lean the phone against your bag facing you. If you're out of frame it tells you, out
+          loud, how to fix it.</p>
+        </div>
+        <div class="card">
+          <span class="num">02 · Swing</span>
+          <h3 class="h3">Hit — it catches the shot</h3>
+          <p class="muted small">Shots listens for the strike, checks the club came through and the ball is gone, and
+          answers <span class="cue">“Got it.”</span> Practice swings, claps and club taps get nothing.</p>
+        </div>
+        <div class="card">
+          <span class="num">03 · React</span>
+          <h3 class="h3">Rate it, say it</h3>
+          <p class="muted small">Thumbs-up or thumbs-down rates the swing you just hit. Raise a hand, hear a tone, and
+          speak a note — “that felt flat”, “switching to 7 iron” — and it lands on the right swing.</p>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:22px;max-width:44rem">After the session, pick up the phone to browse your
+      sessions, replay any swing frame by frame, and fix a rating or note by hand. Clubhead speed and swing positions
+      are in development and are only shown once they've been checked against a reference launch monitor.</p>
+    </div>
+  </section>
+
+  <section class="section" id="data">
+    <div class="wrap">
+      <div class="section-head" style="max-width:46rem">
+        <p class="eyebrow accent">How Shots collects data</p>
+        <h2 class="h2">Exactly what the app records, when, and where it goes.</h2>
+        <p class="muted">Shots uses three iPhone permissions. It asks for each one the first time it's needed, and
+        everything it captures is processed and stored <b>on your iPhone</b>. Shots has no account, no server and no
+        analytics — Mayhaw never receives your clips, sounds or notes.</p>
+      </div>
+
+      <div class="pipe" role="list" aria-label="From sensor to storage">
+        <div role="listitem">
+          <span class="k">1 · Sense</span>
+          <h3>Camera &amp; microphone</h3>
+          <ul><li>Slow-motion video of you at the ball</li><li>Sound, to hear the strike</li><li>Your voice, only after you raise a hand</li></ul>
+        </div>
+        <div role="listitem">
+          <span class="k">2 · Decide</span>
+          <h3>On the phone</h3>
+          <ul><li>Strike heard + club seen + ball gone = a real shot</li><li>Thumb read from the video frames</li><li>Speech turned to text by iOS, on-device</li></ul>
+        </div>
+        <div role="listitem">
+          <span class="k">3 · Keep</span>
+          <h3>A session folder</h3>
+          <ul><li>A short clip around each strike</li><li>The strike sound</li><li>Rating, notes and timings</li></ul>
+        </div>
+        <div role="listitem" class="edge">
+          <span class="k">4 · Leaves the phone</span>
+          <h3>Only if you move it</h3>
+          <ul><li>Copy a session out yourself with the Files app or Finder</li><li>Otherwise: never</li></ul>
+        </div>
+      </div>
+
+      <h3 class="h3" style="margin:clamp(48px,6vw,64px) 0 16px">Each permission, and what it's used for</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Permission</th><th>What it captures</th><th>When</th><th>Where it's kept</th><th>Sent to Mayhaw?</th></tr></thead>
+          <tbody>
+            <tr><td>Camera</td><td>Video of you and the ball, filmed at up to 240 frames a second. A short clip around each strike is saved; the rest is discarded as it goes.</td><td>Only while a practice session is running</td><td>The session folder on your iPhone</td><td><span class="no">No</span></td></tr>
+            <tr><td>Microphone</td><td>The sound of the club striking the ball, saved with each shot. Your spoken note, after you raise a hand and hear the tone.</td><td>Only while a practice session is running</td><td>The session folder on your iPhone</td><td><span class="no">No</span></td></tr>
+            <tr><td>Speech recognition</td><td>Turns your spoken notes into text. Shots requires Apple's on-device recognition, so the audio is never sent to Apple's servers or ours.</td><td>Only when you speak a note</td><td>The note's text, in the session folder</td><td><span class="no">No</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top:14px">Shots does not use your location, contacts, photo library, Apple Health
+      or any advertising identifier, and it makes no network requests.</p>
+
+      <div class="split" style="margin-top:clamp(48px,6vw,64px)">
+        <div>
+          <h3 class="h3">What one session looks like on your phone</h3>
+          <p class="muted small">This is the real layout Shots uses. Each session is a dated folder; each saved shot is
+          a folder inside it. You can hide a swing, free space by removing a whole session in Settings, and deleting the app removes every session with it.</p>
+          <p class="muted small">Your rating and notes are stored as plain text next to the clip — so the thing you meant,
+          the way it felt and what happened are kept together, and stay readable outside the app.</p>
+        </div>
+<pre class="files" aria-label="Example session folder"><b>Shots/</b>
+└─ <b>sessions/20261122-124611/</b>     <i># one practice session</i>
+   ├─ log.jsonl                  <i># what happened, in order</i>
+   ├─ comments/                  <i># spoken notes, as text</i>
+   └─ shots/
+      └─ <b>124733-208/</b>              <i># one real swing</i>
+         ├─ clip.mov             <i># slow-motion video</i>
+         ├─ strike.wav           <i># the sound of impact</i>
+         ├─ meta.json            <i># timing and frame data</i>
+         ├─ strip.bin            <i># the ball's spot, for the ball check</i>
+         └─ rating.json          <i># 👍 or 👎</i></pre>
+      </div>
+
+      <h3 class="h3" style="margin:clamp(48px,6vw,64px) 0 14px">What Shots never does</h3>
+      <div class="never">
+        <div><b>No account</b>Nothing to sign up for, no email asked.</div>
+        <div><b>No cloud</b>We run no servers. Your clips stay on your phone.</div>
+        <div><b>No tracking</b>No analytics, ads or third-party SDKs.</div>
+        <div><b>No listening in the background</b>Camera and mic run only during a session you start.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testing">
+    <div class="wrap narrow">
+      <p class="eyebrow accent">How we test it</p>
+      <h2 class="h2">Twenty out of twenty, twice.</h2>
+      <p class="muted">Shots is built one step at a time, and a step only counts as finished when it works at the ball:
+      every real swing caught, nothing caught that wasn't a swing, in two separate practice sessions. Our own test
+      sessions are recorded, labelled swing by swing and replayed against every new build before it goes on a phone.
+      Measurements such as clubhead speed are checked against a reference launch monitor before they're ever shown,
+      and if Shots isn't sure of a number, it doesn't show one.</p>
+      <p class="muted">Shots is in private testing and isn't on the App Store yet. To hear when it is, email
+      <a class="inline" href="mailto:hello@mayhawco.com">hello@mayhawco.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/wordmark.svg" width="112" height="31" alt="Mayhaw">
+        <p>Independent iPhone apps from Mayhaw LLC. No problem is too small to be solved well.</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul><li><a href="/kept/">Kept</a></li><li><a href="/plumb/">Plumb</a></li><li><a href="/shots/">Shots</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="/#about">About</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/shots/privacy/">Shots privacy</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Mayhaw LLC. All rights reserved.</span>
+      <span>Shots for iPhone</span>
+    </div>
+  </div>
+</footer>
+</div>
+</body>
+</html>

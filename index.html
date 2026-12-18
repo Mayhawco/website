@@ -3,166 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayhaw</title>
-<meta name="description" content="Mayhaw is an independent software studio making Kept and Plumb for iPhone — small things, made properly. No problem is too small to be solved well.">
+<title>Mayhaw — independent iPhone apps</title>
+<meta name="description" content="Mayhaw LLC is an independent software company that designs, builds and publishes apps for iPhone: Kept, Plumb and Shots. Small problems, solved properly, with your data kept on your phone.">
 <meta name="theme-color" content="#101B17">
 <link rel="canonical" href="https://mayhawco.com/">
-
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Mayhaw">
 <meta property="og:url" content="https://mayhawco.com/">
-<meta property="og:title" content="Mayhaw">
-<meta property="og:description" content="No problem is too small to be solved well.">
+<meta property="og:title" content="Mayhaw — independent iPhone apps">
+<meta property="og:description" content="No problem is too small to be solved well. Kept, Plumb and Shots, from Mayhaw LLC.">
 <meta property="og:image" content="https://mayhawco.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Mayhaw LLC","alternateName":"Mayhaw","url":"https://mayhawco.com/","logo":"https://mayhawco.com/icon-512.png","email":"hello@mayhawco.com","foundingDate":"2026","description":"Independent software company that designs, builds and publishes apps for iPhone."}
+</script>
 <style>
-@font-face{font-family:Fraunces;src:url(/fonts/Fraunces-display.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Archivo;src:url(/fonts/Archivo-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Archivo;src:url(/fonts/Archivo-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'IBM Plex Mono';src:url(/fonts/IBMPlexMono-400.woff2) format('woff2');font-weight:400;font-display:swap}
-
-:root{
-  --ground:#101B17;
-  --ink:#E9EDE3;
-  --muted:#8A9C90;
-  --berry:#D9503C;
-  --hair:rgba(233,237,227,.11);
-  --serif:Fraunces,'Hoefler Text',Georgia,serif;
-  --sans:Archivo,'Helvetica Neue',Arial,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-}
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  min-height:100svh;
-  background:var(--ground);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-
-/* ---------- atmosphere ---------- */
-#water{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.grain{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---------- layout ---------- */
-.stage{
-  position:relative;z-index:2;
-  min-height:100svh;
-  display:flex;flex-direction:column;
-  padding:clamp(30px,5vw,60px) clamp(28px,8vw,132px);
-}
-main{flex:1;display:flex;align-items:center}
-.col{width:100%;min-width:0;max-width:36rem}
-
-/* ---------- type ---------- */
-.eyebrow{
-  margin:0 0 clamp(24px,3.2vw,34px);
-  font-family:var(--mono);font-size:10.5px;font-weight:400;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
-}
-.wordmark{
-  display:block;
-  width:clamp(232px,29vw,404px);max-width:100%;height:auto;
-  margin:0 0 clamp(44px,5.6vw,66px);
-}
-.vision{
-  margin:0 0 clamp(22px,2.6vw,28px);
-  font-family:var(--serif);font-weight:500;
-  font-size:clamp(1.62rem,3.5vw,2.55rem);
-  line-height:1.2;letter-spacing:-.012em;
-  text-wrap:balance;
-}
-.note{
-  margin:0;max-width:33rem;
-  font-size:clamp(14.5px,1.15vw,15.5px);line-height:1.72;color:var(--muted);
-}
-.contact{
-  margin:clamp(34px,4vw,44px) 0 0;
-  font-size:15px;
-}
-.contact a{
-  color:var(--ink);font-weight:500;text-decoration:none;
-  padding-bottom:3px;
-  border-bottom:1px solid var(--hair);
-  transition:border-color .45s cubic-bezier(.2,.8,.25,1),color .45s cubic-bezier(.2,.8,.25,1);
-}
-.contact a:hover,.contact a:focus-visible{border-bottom-color:var(--berry)}
-
-.making{margin:clamp(34px,4.4vw,50px) 0 0}
-.making > .label{margin:0 0 clamp(16px,2vw,20px);font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.works{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,24px)}
-.work{display:flex;gap:17px;align-items:flex-start;text-decoration:none;color:inherit}
-.work-icon{flex:none;width:58px;height:58px;border-radius:14px;background:#000;
-  box-shadow:0 0 0 1px rgba(233,237,227,.09), 0 7px 20px rgba(0,0,0,.33)}
-.work-body{min-width:0;padding-top:1px}
-.work-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 5px}
-.work-name{font-family:var(--serif);font-weight:500;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink);
-  border-bottom:1.5px solid transparent;transition:border-color .45s cubic-bezier(.2,.8,.25,1)}
-.work-status{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);transform:translateY(-1px)}
-.work-desc{margin:0;max-width:30rem;font-size:14.5px;line-height:1.62;color:var(--muted)}
-.work:hover .work-name,.work:focus-visible .work-name{border-bottom-color:var(--berry)}
-
-footer{
-  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
-  padding-top:clamp(40px,5vw,56px);
-  font-family:var(--mono);font-size:10px;letter-spacing:.17em;
-  text-transform:uppercase;color:var(--muted);
-}
-footer span:last-child{white-space:nowrap;opacity:.72}
-
-/* ---------- entrance ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+#water{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;animation:fade 3.2s ease-out both;animation-delay:.15s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.r{animation:rise 1.15s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
-#water{animation:fade 3.2s ease-out both;animation-delay:.15s}
-.grain{animation:fade 2s ease-out both;animation-delay:.6s}
-
-.berry{
-  transform-box:fill-box;transform-origin:center;
-  animation:rise .9s cubic-bezier(.22,1.3,.4,1) both;animation-delay:1.05s;
-}
-
-@media (prefers-reduced-motion:reduce){
-  .r,.berry,#water,.grain{animation:none}
-}
-
-:focus-visible{outline:2px solid var(--berry);outline-offset:4px;border-radius:2px}
-
-@media (max-width:520px){
-  .vision{font-size:1.55rem}
-  footer{flex-direction:column;gap:9px;align-items:flex-start}
-}
+.hero .wordmark{display:block;width:clamp(220px,30vw,400px);max-width:100%;height:auto;margin:0 0 clamp(40px,5.4vw,64px)}
+.berry{transform-box:fill-box;transform-origin:center;animation:rise .9s cubic-bezier(.22,1.3,.4,1) both;animation-delay:1.05s}
+.hero .display{max-width:16ch}
+@media (prefers-reduced-motion:reduce){#water,.berry{animation:none}}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px);align-items:start}
+@media (max-width:820px){.story{grid-template-columns:1fr}}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;
+  border-left:2px solid var(--berry);padding-left:20px;margin:0 0 1.4rem}
+.contact-card{display:flex;flex-direction:column;gap:6px}
+.contact-card a{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.7rem);color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--hair);align-self:flex-start;transition:border-color .35s var(--ease)}
+.contact-card a:hover,.contact-card a:focus-visible{border-bottom-color:var(--berry)}
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="water" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
-<div class="stage">
-  <main>
-    <div class="col">
-      <p class="eyebrow r" style="--d:.15s">Mayhaw LLC &nbsp;·&nbsp; Est. 2026</p>
+<div class="page">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mayhaw home"><img src="/assets/wordmark.svg" width="112" height="31" alt="Mayhaw"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <a href="/support/">Support</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-      <div class="r" style="--d:.3s">
-        <svg xmlns="http://www.w3.org/2000/svg" class="wordmark" viewBox="0 0 7198 1974" role="img" aria-label="Mayhaw">
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow r" style="--d:.1s">Mayhaw LLC &nbsp;·&nbsp; Independent software &nbsp;·&nbsp; Est. 2026</p>
+      <div class="r" style="--d:.22s">
+<svg xmlns="http://www.w3.org/2000/svg" class="wordmark" viewBox="0 0 7198 1974" role="img" aria-label="Mayhaw">
 
 <g transform="translate(1.0 1484.0) scale(1.00000 -1.00000)">
 <g fill="#E9EDE3">
@@ -177,40 +80,164 @@ footer span:last-child{white-space:nowrap;opacity:.72}
 </g>
 </svg>
       </div>
+      <h1 class="display r" style="--d:.4s">No problem is too small to be solved well.</h1>
+      <p class="lede r" style="--d:.55s">Mayhaw is an independent software company. We design, build and publish
+      <b>apps for iPhone</b> that each do one useful thing properly — track a habit, measure a stretch, record a golf
+      swing — and keep what they learn about you <b>on your phone</b>.</p>
+      <div class="btns r" style="--d:.7s">
+        <a class="btn primary" href="#apps">See our apps</a>
+        <a class="btn ghost" href="mailto:hello@mayhawco.com">hello@mayhawco.com</a>
+      </div>
+    </div>
+  </section>
 
-      <h1 class="vision r" style="--d:.52s">No problem is too small to be solved well.</h1>
+  <section class="section" id="apps">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our apps</p>
+        <h2 class="h2">Three apps, each built around a single measurement you can trust.</h2>
+        <p class="muted">All three are native iPhone apps written in Swift. None of them needs an account, and none of
+        them sends your data to us.</p>
+      </div>
+      <div class="grid three">
+        <a class="card" href="/kept/">
+          <div class="app-top">
+            <img class="app-icon" src="/kept-icon.png" width="64" height="64" alt="" loading="lazy">
+            <span class="status">iPhone · Coming soon</span>
+          </div>
+          <p class="app-kind">Habits &amp; health</p>
+          <h3 class="h3">Kept</h3>
+          <p class="muted small">A quiet tracker for the habits, people and places that make a life. Kept reads the
+          numbers you already have in Apple Health — sleep, weight, steps — and shows which habits are actually moving
+          them.</p>
+          <p class="more">About Kept <span>→</span></p>
+        </a>
+        <a class="card" href="/plumb/">
+          <div class="app-top">
+            <img class="app-icon" src="/plumb-icon.svg" width="64" height="64" alt="" loading="lazy">
+            <span class="status">In development</span>
+          </div>
+          <p class="app-kind">Mobility</p>
+          <h3 class="h3">Plumb</h3>
+          <p class="muted small">A camera that measures your mobility. Plumb reads the real angle your joints reach in
+          seven movements and reports its own margin of error, so only change that is truly real counts as
+          progress.</p>
+          <p class="more">About Plumb <span>→</span></p>
+        </a>
+        <a class="card" href="/shots/">
+          <div class="app-top">
+            <img class="app-icon" src="/shots-icon.png" width="64" height="64" alt="" loading="lazy">
+            <span class="status">In development</span>
+          </div>
+          <p class="app-kind">Golf</p>
+          <h3 class="h3">Shots</h3>
+          <p class="muted small">A hands-free golf practice log. Prop up your iPhone, hit balls, and Shots saves a
+          slow-motion clip of every real swing — with your thumbs-up and spoken notes beside the numbers.</p>
+          <p class="more">About Shots &amp; its data <span>→</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
 
-      <p class="note r" style="--d:.68s">Mayhaws grow wild in river bottoms and ripen for three weeks in May.
-      Nobody plants them. They only get picked because somebody goes out for them.</p>
-
-      <div class="making r" style="--d:.82s">
-        <p class="label">Making</p>
-        <div class="works">
-          <a class="work" href="/kept/">
-            <img class="work-icon" src="/kept-icon.png" width="58" height="58" alt="Kept app icon" loading="lazy">
-            <div class="work-body">
-              <div class="work-top"><span class="work-name">Kept</span><span class="work-status">iPhone · Soon</span></div>
-              <p class="work-desc">A quiet tracker for the habits, people, and places that make a life — and proof of which ones are working.</p>
-            </div>
-          </a>
-          <a class="work" href="/plumb/">
-            <img class="work-icon" src="/plumb-icon.svg" width="58" height="58" alt="Plumb app icon" loading="lazy">
-            <div class="work-body">
-              <div class="work-top"><span class="work-name">Plumb</span><span class="work-status">In development</span></div>
-              <p class="work-desc">A camera that measures your mobility and tells the truth — joint range reported with its own margin of error, so only real change counts.</p>
-            </div>
-          </a>
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Approach</p>
+        <h2 class="h2">How we build</h2>
+        <p class="muted">We look for long-standing, everyday problems that were left half-solved because they were too
+        small for anyone funded to bother with. Then we solve them carefully and leave out everything else.</p>
+      </div>
+      <div class="grid three">
+        <div class="card">
+          <span class="num">01</span>
+          <h3 class="h3">One thing, done properly</h3>
+          <p class="muted small">Each app is strained down to the one result that matters. Once it does that well, we
+          stop adding features.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3 class="h3">Honest numbers</h3>
+          <p class="muted small">If an app isn't sure of a reading, it says so — or shows nothing at all. Every
+          measurement is tested against a real reference before it ships.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3 class="h3">Your data stays yours</h3>
+          <p class="muted small">No accounts, no advertising, no analytics, no selling data. Our apps keep what they
+          record on your device. <a class="inline" href="/privacy/">Read our privacy commitments</a>.</p>
         </div>
       </div>
-
-      <p class="contact r" style="--d:.96s"><a href="mailto:hello@mayhawco.com">hello@mayhawco.com</a></p>
     </div>
-  </main>
+  </section>
 
-  <footer class="r" style="--d:1s">
-    <span id="season">&nbsp;</span>
-    <span>&copy; 2026 Mayhaw LLC</span>
-  </footer>
+  <section class="section" id="about">
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 class="h2">Why “Mayhaw”</h2>
+        <p class="quote">Mayhaws grow wild in Southern river bottoms and ripen for three weeks in May. Nobody plants
+        them. They only get picked because somebody goes out for them.</p>
+        <p class="muted">Raw, they're too sour to eat — all the value is in what you make of them. That's how we think
+        about software: the problems are already out there, waiting. Our job is to go and get them, and to strain the
+        result down to the part worth keeping.</p>
+      </div>
+      <dl class="facts">
+        <dt>Company</dt><dd>Mayhaw LLC</dd>
+        <dt>Founded</dt><dd>2026</dd>
+        <dt>What we make</dt><dd>Apps for iPhone, published on the App Store</dd>
+        <dt>Team</dt><dd>A small, family-run team: product, engineering, and operations &amp; marketing</dd>
+        <dt>Funding</dt><dd>Independent and self-funded</dd>
+        <dt>Contact</dt><dd><a class="inline" href="mailto:hello@mayhawco.com">hello@mayhawco.com</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="grid two">
+        <div class="card contact-card">
+          <p class="eyebrow">General &amp; press</p>
+          <a href="mailto:hello@mayhawco.com">hello@mayhawco.com</a>
+          <p class="muted small" style="margin-top:10px">Questions about the company, partnerships or press. A person
+          reads every message.</p>
+        </div>
+        <div class="card contact-card">
+          <p class="eyebrow">Help with an app</p>
+          <a href="/support/">Support →</a>
+          <p class="muted small" style="margin-top:10px">Answers to common questions for Kept, Plumb and Shots, and how
+          to reach us about a problem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/wordmark.svg" width="112" height="31" alt="Mayhaw">
+        <p>Independent iPhone apps from Mayhaw LLC. No problem is too small to be solved well.</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul><li><a href="/kept/">Kept</a></li><li><a href="/plumb/">Plumb</a></li><li><a href="/shots/">Shots</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="/#about">About</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Mayhaw LLC. All rights reserved.</span>
+      <span id="season">&nbsp;</span>
+    </div>
+  </div>
+</footer>
 </div>
 
 <script>
