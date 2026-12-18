@@ -54,6 +54,37 @@
 .never{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px;margin-top:8px}
 .never div{border:1px solid var(--hair);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--muted);background:var(--raise)}
 .never b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin:0 0 16px}
+.stats div{background:var(--raise);padding:18px 20px}
+.stats b{display:block;font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--muted)}
+.chart{margin:0}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.chart-title{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.key{display:inline-block;width:10px;height:10px}
+.key.d{border-radius:50%;background:#F06A12}
+.key.s{border-radius:2px;background:#4E9BE0}
+.plot{position:relative;max-width:720px}
+.plot svg{display:block;width:100%;height:auto}
+#acc .grid{stroke:rgba(233,237,227,.07);stroke-width:1}
+#acc .tick{fill:var(--muted);font:11px var(--mono)}
+#acc .axis{fill:var(--muted);font:12px var(--sans)}
+#acc .note{fill:var(--muted);font:italic 12px var(--sans)}
+#acc .ideal{stroke:rgba(233,237,227,.45);stroke-width:1.5;stroke-dasharray:5 5}
+#acc .dot{stroke:var(--raise);stroke-width:2}
+#acc .dot.d{fill:#F06A12}
+#acc .dot.s{fill:#4E9BE0}
+#acc .dot.on{stroke:var(--ink)}
+#acc .hit{fill:transparent;cursor:pointer;outline:none}
+.tip{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:#0C1512;border:1px solid rgba(233,237,227,.2);
+  border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.45;color:var(--ink);white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.tip span{color:var(--muted)}
+.table-view{margin-top:14px}
+.table-view summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.table-view .table-wrap{max-height:22rem}
 </style>
 </head>
 <body>
@@ -207,6 +238,39 @@
     </div>
   </section>
 
+  <section class="section" id="accuracy">
+    <div class="wrap">
+      <div class="section-head" style="max-width:46rem">
+        <p class="eyebrow accent">Accuracy so far</p>
+        <h2 class="h2">Clubhead speed from an iPhone camera, against a leading launch monitor.</h2>
+        <p class="muted">58 swings, a driver and a 7 iron, from slow chips to full swings, measured at the same time by
+        Shots and by a leading radar launch monitor set up behind the ball. A dot on the line means the two agreed exactly.</p>
+      </div>
+      <div class="stats">
+        <div><b>1.6 mph</b><span>average difference</span></div>
+        <div><b>52 of 58</b><span>within 3 mph</span></div>
+        <div><b>57 of 58</b><span>within 5 mph</span></div>
+        <div><b>34–107 mph</b><span>range of swings tested</span></div>
+      </div>
+      <figure class="chart card">
+        <figcaption class="chart-head">
+          <span class="chart-title">Clubhead speed, mph</span>
+          <span class="legend" aria-hidden="true"><span><i class="key d"></i>Driver</span><span><i class="key s"></i>7 iron</span></span>
+        </figcaption>
+        <div class="plot">
+          <svg id="acc" viewBox="0 0 640 520" role="img" aria-label="Scatter plot of 58 swings: Shots clubhead speed against a leading launch monitor. Points lie close to the line of perfect agreement from 34 to 107 mph; Shots reads 1.2 mph lower on average."></svg>
+          <div class="tip" id="acc-tip" hidden></div>
+        </div>
+        <details class="table-view"><summary>Show the 58 swings as a table</summary>
+          <div class="table-wrap" style="margin-top:12px"><table style="min-width:0"><thead><tr><th>Club</th><th>Launch monitor</th><th>Shots</th><th>Difference</th></tr></thead><tbody><tr><td>7 iron</td><td>87.6</td><td>86.0</td><td>-1.6</td></tr><tr><td>7 iron</td><td>88.9</td><td>88.7</td><td>-0.2</td></tr><tr><td>7 iron</td><td>86.7</td><td>88.3</td><td>+1.6</td></tr><tr><td>7 iron</td><td>89.9</td><td>90.7</td><td>+0.8</td></tr><tr><td>7 iron</td><td>91.4</td><td>89.7</td><td>-1.7</td></tr><tr><td>7 iron</td><td>91.2</td><td>88.7</td><td>-2.5</td></tr><tr><td>7 iron</td><td>67.6</td><td>71.0</td><td>+3.4</td></tr><tr><td>7 iron</td><td>88.7</td><td>86.4</td><td>-2.3</td></tr><tr><td>7 iron</td><td>88.8</td><td>88.4</td><td>-0.4</td></tr><tr><td>7 iron</td><td>50.6</td><td>48.0</td><td>-2.6</td></tr><tr><td>7 iron</td><td>48.2</td><td>45.9</td><td>-2.3</td></tr><tr><td>7 iron</td><td>42.7</td><td>41.7</td><td>-1.0</td></tr><tr><td>7 iron</td><td>44.2</td><td>40.9</td><td>-3.3</td></tr><tr><td>7 iron</td><td>85.6</td><td>83.8</td><td>-1.8</td></tr><tr><td>7 iron</td><td>88.5</td><td>88.4</td><td>-0.1</td></tr><tr><td>7 iron</td><td>88.5</td><td>89.1</td><td>+0.6</td></tr><tr><td>7 iron</td><td>89.1</td><td>87.3</td><td>-1.8</td></tr><tr><td>7 iron</td><td>91.0</td><td>90.0</td><td>-1.0</td></tr><tr><td>7 iron</td><td>93.4</td><td>90.9</td><td>-2.5</td></tr><tr><td>7 iron</td><td>43.5</td><td>41.9</td><td>-1.6</td></tr><tr><td>7 iron</td><td>37.1</td><td>36.6</td><td>-0.5</td></tr><tr><td>7 iron</td><td>34.1</td><td>33.2</td><td>-0.9</td></tr><tr><td>7 iron</td><td>36.5</td><td>35.3</td><td>-1.2</td></tr><tr><td>7 iron</td><td>51.8</td><td>51.9</td><td>+0.1</td></tr><tr><td>7 iron</td><td>47.0</td><td>45.1</td><td>-1.9</td></tr><tr><td>7 iron</td><td>82.7</td><td>80.4</td><td>-2.3</td></tr><tr><td>7 iron</td><td>86.7</td><td>85.3</td><td>-1.4</td></tr><tr><td>7 iron</td><td>83.1</td><td>80.4</td><td>-2.7</td></tr><tr><td>7 iron</td><td>36.2</td><td>34.9</td><td>-1.3</td></tr><tr><td>7 iron</td><td>36.9</td><td>38.1</td><td>+1.2</td></tr><tr><td>7 iron</td><td>36.8</td><td>36.2</td><td>-0.6</td></tr><tr><td>7 iron</td><td>54.4</td><td>52.9</td><td>-1.5</td></tr><tr><td>7 iron</td><td>54.7</td><td>54.1</td><td>-0.6</td></tr><tr><td>7 iron</td><td>51.2</td><td>48.9</td><td>-2.3</td></tr><tr><td>7 iron</td><td>81.5</td><td>80.1</td><td>-1.4</td></tr><tr><td>7 iron</td><td>82.4</td><td>80.2</td><td>-2.2</td></tr><tr><td>7 iron</td><td>85.9</td><td>82.6</td><td>-3.3</td></tr><tr><td>7 iron</td><td>39.0</td><td>38.8</td><td>-0.2</td></tr><tr><td>Driver</td><td>88.7</td><td>86.3</td><td>-2.4</td></tr><tr><td>Driver</td><td>96.1</td><td>94.8</td><td>-1.3</td></tr><tr><td>Driver</td><td>91.7</td><td>90.6</td><td>-1.1</td></tr><tr><td>Driver</td><td>94.6</td><td>94.2</td><td>-0.4</td></tr><tr><td>Driver</td><td>93.7</td><td>92.8</td><td>-0.9</td></tr><tr><td>Driver</td><td>98.8</td><td>97.8</td><td>-1.0</td></tr><tr><td>Driver</td><td>99.1</td><td>94.6</td><td>-4.5</td></tr><tr><td>Driver</td><td>100.7</td><td>98.0</td><td>-2.7</td></tr><tr><td>Driver</td><td>91.1</td><td>89.0</td><td>-2.1</td></tr><tr><td>Driver</td><td>102.9</td><td>102.8</td><td>-0.1</td></tr><tr><td>Driver</td><td>99.6</td><td>100.0</td><td>+0.4</td></tr><tr><td>Driver</td><td>104.8</td><td>105.6</td><td>+0.8</td></tr><tr><td>Driver</td><td>100.8</td><td>101.4</td><td>+0.6</td></tr><tr><td>Driver</td><td>101.4</td><td>99.0</td><td>-2.4</td></tr><tr><td>Driver</td><td>101.3</td><td>100.6</td><td>-0.7</td></tr><tr><td>Driver</td><td>101.7</td><td>104.1</td><td>+2.4</td></tr><tr><td>Driver</td><td>106.6</td><td>102.8</td><td>-3.8</td></tr><tr><td>Driver</td><td>106.9</td><td>105.4</td><td>-1.5</td></tr><tr><td>Driver</td><td>103.8</td><td>103.0</td><td>-0.8</td></tr><tr><td>Driver</td><td>104.5</td><td>98.7</td><td>-5.8</td></tr></tbody></table></div>
+        </details>
+      </figure>
+      <p class="muted small" style="margin-top:16px;max-width:46rem">Recorded 12–13 December 2026 in three sessions, phone
+      face-on. Shots' numbers are uncorrected — no adjustment was made to bring them closer to the launch monitor — and on
+      average read 1.2 mph lower. These were measured by the Shots research build from the phone's own clips; speed is not
+      yet shown in the app, and won't be until it holds up the same way on fresh sessions and more golfers.</p>
+    </div>
+  </section>
   <section class="section" id="testing">
     <div class="wrap narrow">
       <p class="eyebrow accent">How we test it</p>
@@ -249,5 +313,46 @@
   </div>
 </footer>
 </div>
+
+<script>
+(function () {
+  var pts = [["7",87.6,86.0],["7",88.9,88.7],["7",86.7,88.3],["7",89.9,90.7],["7",91.4,89.7],["7",91.2,88.7],["7",67.6,71.0],["7",88.7,86.4],["7",88.8,88.4],["7",50.6,48.0],["7",48.2,45.9],["7",42.7,41.7],["7",44.2,40.9],["7",85.6,83.8],["7",88.5,88.4],["7",88.5,89.1],["7",89.1,87.3],["7",91.0,90.0],["7",93.4,90.9],["7",43.5,41.9],["7",37.1,36.6],["7",34.1,33.2],["7",36.5,35.3],["7",51.8,51.9],["7",47.0,45.1],["7",82.7,80.4],["7",86.7,85.3],["7",83.1,80.4],["7",36.2,34.9],["7",36.9,38.1],["7",36.8,36.2],["7",54.4,52.9],["7",54.7,54.1],["7",51.2,48.9],["7",81.5,80.1],["7",82.4,80.2],["7",85.9,82.6],["7",39.0,38.8],["d",88.7,86.3],["d",96.1,94.8],["d",91.7,90.6],["d",94.6,94.2],["d",93.7,92.8],["d",98.8,97.8],["d",99.1,94.6],["d",100.7,98.0],["d",91.1,89.0],["d",102.9,102.8],["d",99.6,100.0],["d",104.8,105.6],["d",100.8,101.4],["d",101.4,99.0],["d",101.3,100.6],["d",101.7,104.1],["d",106.6,102.8],["d",106.9,105.4],["d",103.8,103.0],["d",104.5,98.7]];
+  var svg = document.getElementById('acc'), tip = document.getElementById('acc-tip');
+  var NS = 'http://www.w3.org/2000/svg', L = 56, T = 16, W = 568, H = 448, lo = 30, hi = 110;
+  function x(v) { return L + (v - lo) / (hi - lo) * W; }
+  function y(v) { return T + H - (v - lo) / (hi - lo) * H; }
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  for (var v = lo; v <= hi; v += 10) {
+    el('line', { x1: L, x2: L + W, y1: y(v), y2: y(v), class: 'grid' });
+    el('line', { x1: x(v), x2: x(v), y1: T, y2: T + H, class: 'grid' });
+    el('text', { x: L - 10, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }).textContent = v;
+    el('text', { x: x(v), y: T + H + 22, 'text-anchor': 'middle', class: 'tick' }).textContent = v;
+  }
+  el('line', { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), class: 'ideal' });
+  el('text', { x: x(62), y: y(58), 'text-anchor': 'start', class: 'note' }).textContent = 'perfect agreement';
+  el('text', { x: L + W / 2, y: T + H + 46, 'text-anchor': 'middle', class: 'axis' }).textContent = 'Leading launch monitor (mph)';
+  el('text', { x: 16, y: T + H / 2, 'text-anchor': 'middle', class: 'axis', transform: 'rotate(-90 16 ' + (T + H / 2) + ')' }).textContent = 'Shots (mph)';
+  var g = el('g', {});
+  pts.forEach(function (p) {
+    var m = p[0] === 'd'
+      ? el('circle', { cx: x(p[1]), cy: y(p[2]), r: 5.5, class: 'dot d' }, g)
+      : el('rect', { x: x(p[1]) - 5, y: y(p[2]) - 5, width: 10, height: 10, rx: 2, class: 'dot s' }, g);
+    var hit = el('circle', { cx: x(p[1]), cy: y(p[2]), r: 12, class: 'hit', tabindex: 0 }, g);
+    function show() {
+      var r = svg.getBoundingClientRect(), s = r.width / 640;
+      tip.innerHTML = '<b>' + (p[0] === 'd' ? 'Driver' : '7 iron') + '</b><br>Launch monitor ' + p[1].toFixed(1) +
+        ' mph<br>Shots ' + p[2].toFixed(1) + ' mph <span>(' + (p[2] - p[1] >= 0 ? '+' : '') + (p[2] - p[1]).toFixed(1) + ')</span>';
+      tip.hidden = false;
+      var left = x(p[1]) * s, top = y(p[2]) * s;
+      tip.style.left = Math.min(Math.max(left, 70), r.width - 70) + 'px';
+      tip.style.top = (top - 12) + 'px';
+      m.classList.add('on');
+    }
+    function hide() { tip.hidden = true; m.classList.remove('on'); }
+    hit.addEventListener('mouseenter', show); hit.addEventListener('focus', show);
+    hit.addEventListener('mouseleave', hide); hit.addEventListener('blur', hide);
+  });
+})();
+</script>
 </body>
 </html>
